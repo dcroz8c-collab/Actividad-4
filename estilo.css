@@ -1,0 +1,96 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.caja__principal{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 20px 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid rgb(217, 217, 217);
+}
+
+.contenedor{
+    display: flex;
+}
+
+#carrito__lista{
+    flex: 2;
+}
+
+.carrito__fila{
+    display:flex;
+    align-items:center;
+}
+
+.carrito__fila .celda:first-child {
+    flex: 2;
+}
+
+.celda {
+    padding: 20px;
+    flex: 1;
+}
+
+.producto__info{
+    display:flex;
+    flex-direction: column;
+}
+
+.carrito__selector {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: fit-content;
+    overflow: hidden;
+}
+
+.carrito__selector button {
+    background-color: #eee;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+.carrito__selector input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    margin: 0;
+}
+
+.resumen{
+    padding: 20px;
+    background-color: rgb(245, 245, 245);
+    border-radius: 5px;
+    flex: 1;
+    margin-left: 40px;
+}
+
+.resumen__listado{
+    display:flex;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.resumen__total{
+    display: flex;
+    justify-content: space-between;
+}
+
