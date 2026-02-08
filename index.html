@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Carrito agoodshop</title>
-    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
+<body>
 <div>
     <div class="caja__principal">
         <h1>agoodshop</h1>
@@ -18,47 +19,25 @@
                     <div class="celda">Total</div>
                 </div>
                 <hr>
-                <div class="carrito__fila" data-sku="0K3QOSOV4V">
-                    <div class="celda">
-                        <div class="producto__info">
-                            <strong>iFhone 13 Pro</strong>
-                            <small>Ref: 0K3QOSOV4V</small>
-                        </div>
-                    </div>
-                    <div class="celda">
-                        <div class="carrito__selector">
-                            <button>-</button>
-                            <input type="number" value="3">
-                            <button>+</button>
-                        </div>
-                    </div>
-                    <div class="celda">
-                        <span>938,99€</span>
-                    </div>
-                    <div class="celda">
-                        <span>2816,97€</span>
-                    </div>
                 </div>
-            </div>
 
             <aside class="resumen">
-                <h2 class="resumen__titulo">Total</h2>                
-                <div class="resumen__listado">
-                    <span>iFhone 13 Pro</span>
-                    <span>2816,97€</span>
-                </div>
-                <div class="resumen__listado">
-                    <span>Funda de piel</span>
-                    <span>159,98€</span>
-                </div>
-                <hr>
+                <div id="resumen__lista">
+                    <h2 class="resumen__titulo">Total</h2>                
+                    
+                    <div id="resumen__productos"></div>
+                    
+                    <hr>
 
-                <div class="resumen__total">
-                    <span>TOTAL</span>
-                    <strong>5820€</strong>
+                    <div class="resumen__total">
+                        <span>TOTAL</span>
+                        <strong id="precio-total-final">0.00€</strong>
+                    </div>
                 </div>
             </aside>
         </div>
     </div>
-</body>
+</div> </body>
+
+<script src="js/script.js"></script>
 </html>
