@@ -1,5 +1,7 @@
 'use strict'
 
+let miCarrito;
+
 // ==========================================
 // 1. CLASE CARRITO
 // ==========================================
@@ -14,18 +16,25 @@ class Carrito {
     }
 
     obtenerInformacionProducto(sku) {
-        // Uso .find para buscar en el array this.productos
-        const producto = this.productos.find(p => p.SKU === sku);
+        let productoEncontrado = null;
+
+        for (let i = 0; i < this.productos.length; i++) {
+            if (this.productos[i].SKU === sku) {
+                productoEncontrado = this.productos[i];
+                break; // dejar de buscar al encontrar el producto
+            }
+        }
+
         return {
-            nombre: producto.title,
-            precio: producto.price,
+            nombre: productoEncontrado.title,
+            precio: productoEncontrado.price,
             unidades: this.cantidades[sku] || 0
         };
     }
 }
 
 // ==========================================
-// 2. FUNCIÓN PARA PINTAR (Interfaz)
+// 2. FUNCIÓN PARA PINTAR (DOM)
 // ==========================================
 function dibujarTienda(productosApi) {
     const contenedor = document.getElementById('carrito__lista');
@@ -72,7 +81,7 @@ function dibujarTienda(productosApi) {
 }
 
 // ==========================================
-// 3. CARGA INICIAL (API)
+// 3. TRAER DATOS (API)
 // ==========================================
 async function cargarTienda() {
     const urlApi = 'https://api.npoint.io/bce9d10944af3f1e85d3';
@@ -82,7 +91,7 @@ async function cargarTienda() {
         const datos = await respuesta.json();
 
         // Instancia global del carrito
-        window.miCarrito = new Carrito(datos.products);
+        miCarrito = new Carrito(datos.products);
 
         // Pinto los productos en la web
         dibujarTienda(datos.products);
@@ -96,9 +105,12 @@ async function cargarTienda() {
 // Arrancar!
 cargarTienda();
 
+
 // ==========================================
-// 4. GESTIÓN DE EVENTOS (Interacción)
+// 4. ACCIONES BOTONES
 // ==========================================
+
+
 function cambiarUnidades(sku, operacion) {
     // 1. Busco input ID único
     const input = document.getElementById(`input-${sku}`);
@@ -112,12 +124,12 @@ function cambiarUnidades(sku, operacion) {
     input.value = nuevaCantidad;
 
     // 4. Actualizar la lógica en clase Carrito
-    window.miCarrito.actualizarUnidades(sku, nuevaCantidad);
+    miCarrito.actualizarUnidades(sku, nuevaCantidad);
     
         console.log("Unidades de " + sku + ": " + nuevaCantidad);
 
     // 5. Calcular y actualizar el total de la fila
-    const info = window.miCarrito.obtenerInformacionProducto(sku);
+    const info = miCarrito.obtenerInformacionProducto(sku);
     const totalFila = info.precio * nuevaCantidad;
     
     // Pintar en el span correspondiente (redondeando a 2 decimales)
@@ -126,15 +138,29 @@ function cambiarUnidades(sku, operacion) {
     actualizarResumenGlobal();
 }
 
+// ==========================================
+// 5. CÁLCULO TOTAL Y RESUMEN
+// ==========================================
+
 function actualizarResumenGlobal() {
     let sumaTotal = 0;
+    let resumenHTML = "";
 
-    // Recorrer todos los productos que tiene el carrito
-    window.miCarrito.productos.forEach(p => {
-        const info = window.miCarrito.obtenerInformacionProducto(p.SKU);
-        sumaTotal += info.precio * info.unidades;
-    });
+    for (let i = 0; i < miCarrito.productos.length; i++) {
+        let p = miCarrito.productos[i];
+        const info = miCarrito.obtenerInformacionProducto(p.SKU);
+        
+        if (info.unidades > 0) {
+            sumaTotal += info.precio * info.unidades;
+            resumenHTML += `<div class="resumen__listado">
+                                <span>${info.unidades}x ${info.nombre}</span>
+                                <span>${(info.precio * info.unidades).toFixed(2)}€</span>
+                            </div>`;
+        }
+    }
 
-    // Actualizar el número grande del total
+    // Pintado listas nombres
+    document.getElementById('resumen__productos').innerHTML = resumenHTML;
+    // Pintado número final
     document.getElementById('precio-total-final').innerText = sumaTotal.toFixed(2) + "€";
 }
